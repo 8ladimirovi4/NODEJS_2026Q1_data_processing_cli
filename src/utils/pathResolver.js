@@ -1,3 +1,3 @@
-/**
- * Resolve paths relative to current working directory
- */
+
+
+export function pathResolver(dir, moduleName) {}
