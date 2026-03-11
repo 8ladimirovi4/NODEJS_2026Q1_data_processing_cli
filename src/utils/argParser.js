@@ -6,6 +6,8 @@ export function argParser(input, workingDir, callback) {
 
   switch (command) {
     case 'up':
+      workingDir.current = up(workingDir.current);
+      console.log(`You are currently in ${workingDir.current}`);
       break;
     case 'cd':
       break;

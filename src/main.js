@@ -24,11 +24,11 @@ async function main() {
 
 main().catch(console.error);
 
-async function prompt(rl, currentDir) {
+async function prompt(rl, workingDir) {
   try {
     const answer = await rl.question('> ');
-    argParser(answer, currentDir, () => exit(rl));
-    prompt(rl, currentDir);
+    argParser(answer, workingDir, () => exit(rl));
+    prompt(rl, workingDir);
   } catch (error) {
     console.error(error);
     rl.close();
