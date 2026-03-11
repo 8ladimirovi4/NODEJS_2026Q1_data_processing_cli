@@ -26,9 +26,35 @@ export async function cd(cwd, targetPath) {
   }
 }
 
+function getMaxNameLength(entries) {
+  if (entries.length === 0) return 0;
+  return Math.max(...entries.map((e) => e.name.length));
+}
+
+export async function ls(cwd) {
+  if (!cwd) return null;
+
+  const entries = await fs.readdir(cwd, { withFileTypes: true });
+
+  entries.sort((a, b) => {
+    const typeOrder = (a.isDirectory() ? 0 : 1) - (b.isDirectory() ? 0 : 1);
+    return typeOrder !== 0 ? typeOrder : a.name.localeCompare(b.name);
+  });
+
+  const maxNameLength = getMaxNameLength(entries);
+  const padding = 2;
+
+  for (const entry of entries) {
+    const type = entry.isDirectory() ? '[folder]' : '[file]';
+    const spaces = ' '.repeat(maxNameLength - entry.name.length + padding);
+    console.log(`${entry.name}${spaces}${type}`);
+  }
+}
+
 export default (function navigation() {
   return {
     up,
     cd,
+    ls,
   };
 })();

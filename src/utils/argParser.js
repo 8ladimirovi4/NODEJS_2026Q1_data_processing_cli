@@ -1,4 +1,4 @@
-import { up, cd } from './navigation.js';
+import { up, cd, ls } from './navigation.js';
 
 export async function argParser(input, workingDir, callback) {
   const [command, ...rest] = input.trim().split(/\s+/);
@@ -27,6 +27,12 @@ export async function argParser(input, workingDir, callback) {
       }
       break;
     case 'ls':
+      try {
+        await ls(workingDir.current);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log('Operation failed');
+      }
       break;
     case 'csv-to-json':
       break;

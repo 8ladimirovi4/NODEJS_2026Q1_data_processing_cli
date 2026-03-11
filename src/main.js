@@ -28,7 +28,7 @@ async function prompt(rl, workingDir) {
   try {
     const answer = await rl.question('> ');
     await argParser(answer, workingDir, () => exit(rl));
-    prompt(rl, workingDir);
+    await prompt(rl, workingDir);
   } catch (error) {
     console.error(error);
     rl.close();
