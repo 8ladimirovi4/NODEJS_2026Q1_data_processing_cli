@@ -1,8 +1,8 @@
-import { up } from './navigation.js';
+import { up, cd } from './navigation.js';
 
-export function argParser(input, workingDir, callback) {
+export async function argParser(input, workingDir, callback) {
   const [command, ...rest] = input.trim().split(/\s+/);
-  const args = rest.join(' ');
+  const args = rest.join(' ').trim();
 
   switch (command) {
     case 'up':
@@ -10,6 +10,21 @@ export function argParser(input, workingDir, callback) {
       console.log(`You are currently in ${workingDir.current}`);
       break;
     case 'cd':
+      if (!args) {
+        console.log('Invalid input');
+        break;
+      }
+      try {
+        const newPath = await cd(workingDir.current, args);
+        if (newPath) {
+          workingDir.current = newPath;
+          console.log(`You are currently in ${workingDir.current}`);
+        } else {
+          console.log('Invalid input');
+        }
+      } catch {
+        console.log('Operation failed');
+      }
       break;
     case 'ls':
       break;
@@ -33,7 +48,7 @@ export function argParser(input, workingDir, callback) {
       callback();
       break;
     default:
-      console.error(`"${command}" is invalid input`);
+      console.log('Invalid input');
       break;
   }
 }
