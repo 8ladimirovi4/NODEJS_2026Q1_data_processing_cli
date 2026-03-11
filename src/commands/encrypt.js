@@ -1,0 +1,3 @@
+/**
+ * encrypt command handler
+ */
