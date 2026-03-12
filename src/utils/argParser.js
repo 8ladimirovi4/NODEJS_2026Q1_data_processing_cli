@@ -1,4 +1,12 @@
 import { up, cd, ls } from './navigation.js';
+import {
+  parseCsvToJsonArgs,
+  resolveCsvToJsonPaths,
+  parseCsvToJson,
+} from '../commands/csvToJson.js';
+
+const INVALID_INPUT = 'Invalid input';
+const OPERATION_FAILED = 'Operation failed';
 
 export async function argParser(input, workingDir, callback) {
   const [command, ...rest] = input.trim().split(/\s+/);
@@ -11,7 +19,7 @@ export async function argParser(input, workingDir, callback) {
       break;
     case 'cd':
       if (!args) {
-        console.log('Invalid input');
+        console.log(INVALID_INPUT);
         break;
       }
       try {
@@ -20,10 +28,10 @@ export async function argParser(input, workingDir, callback) {
           workingDir.current = newPath;
           console.log(`You are currently in ${workingDir.current}`);
         } else {
-          console.log('Invalid input');
+          console.log(INVALID_INPUT);
         }
       } catch {
-        console.log('Operation failed');
+        console.log(OPERATION_FAILED);
       }
       break;
     case 'ls':
@@ -31,11 +39,27 @@ export async function argParser(input, workingDir, callback) {
         await ls(workingDir.current);
         console.log(`You are currently in ${workingDir.current}`);
       } catch {
-        console.log('Operation failed');
+        console.log(OPERATION_FAILED);
       }
       break;
-    case 'csv-to-json':
+    case 'csv-to-json': {
+      const parsed = parseCsvToJsonArgs(args);
+      if (!parsed) {
+        console.log(INVALID_INPUT);
+        break;
+      }
+      const { inputPath, outputPath } = resolveCsvToJsonPaths(
+        parsed,
+        workingDir.current,
+      );
+      try {
+        await parseCsvToJson(inputPath, outputPath);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log(OPERATION_FAILED);
+      }
       break;
+    }
     case 'json-to-csv':
       break;
     case 'count':
@@ -54,7 +78,7 @@ export async function argParser(input, workingDir, callback) {
       callback();
       break;
     default:
-      console.log('Invalid input');
+      console.log(INVALID_INPUT);
       break;
   }
 }

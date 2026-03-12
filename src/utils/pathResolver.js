@@ -1,3 +1,5 @@
+import path from 'node:path';
 
-
-export function pathResolver(dir, moduleName) {}
+export function pathResolver(cwd, filePath) {
+  return path.resolve(cwd, filePath);
+}
