@@ -1,9 +1,14 @@
 import { up, cd, ls } from './navigation.js';
 import {
-  parseCsvToJsonArgs,
+  csvToJsonArgs,
   resolveCsvToJsonPaths,
   parseCsvToJson,
 } from '../commands/csvToJson.js';
+import { 
+    countArgs,
+    resolveCountPath,
+    countSummary, 
+} from '../commands/count.js'
 
 const INVALID_INPUT = 'Invalid input';
 const OPERATION_FAILED = 'Operation failed';
@@ -43,7 +48,7 @@ export async function argParser(input, workingDir, callback) {
       }
       break;
     case 'csv-to-json': {
-      const parsed = parseCsvToJsonArgs(args);
+      const parsed = csvToJsonArgs(args);
       if (!parsed) {
         console.log(INVALID_INPUT);
         break;
@@ -63,6 +68,18 @@ export async function argParser(input, workingDir, callback) {
     case 'json-to-csv':
       break;
     case 'count':
+        const parsed = countArgs(args)
+        if(!parsed){
+            console.log(INVALID_INPUT)
+            break;   
+        }
+        const { inputPath } = resolveCountPath(workingDir.current, parsed)
+        try {
+            await countSummary(inputPath)
+            console.log(`You are currently in ${workingDir.current}`);
+        } catch (error) {
+            console.log(OPERATION_FAILED)
+        }
       break;
     case 'hash':
       break;
