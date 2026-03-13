@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { pathResolver } from '../utils/pathResolver.js';
 import fs from 'node:fs/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
@@ -67,7 +68,7 @@ async function isFileExist(filePath) {
   }
 }
 
-export function parseCsvToJsonArgs(args) {
+export function csvToJsonArgs(args) {
   const parts = args.trim().split(/\s+/);
   const result = { input: null, output: null };
 
@@ -81,10 +82,18 @@ export function parseCsvToJsonArgs(args) {
     }
   }
 
-  if (result.input && result.output) {
-    return result;
+  if (!result.input || !result.output) {
+    return null;
   }
-  return null;
+
+  const inputExt = path.extname(result.input).toLowerCase();
+  const outputExt = path.extname(result.output).toLowerCase();
+
+  if (inputExt !== '.csv' || outputExt !== '.json') {
+    return null;
+  }
+
+  return result;
 }
 
 export function resolveCsvToJsonPaths(parsed, cwd) {
