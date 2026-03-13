@@ -9,6 +9,11 @@ import {
     resolveCountPath,
     countSummary, 
 } from '../commands/count.js'
+import {
+    hashArgs,
+    resolveHashPath,
+    createHash,
+} from '../commands/hash.js'
 
 const INVALID_INPUT = 'Invalid input';
 const OPERATION_FAILED = 'Operation failed';
@@ -18,11 +23,12 @@ export async function argParser(input, workingDir, callback) {
   const args = rest.join(' ').trim();
 
   switch (command) {
-    case 'up':
+    case 'up': {
       workingDir.current = up(workingDir.current);
       console.log(`You are currently in ${workingDir.current}`);
       break;
-    case 'cd':
+    }
+    case 'cd': {
       if (!args) {
         console.log(INVALID_INPUT);
         break;
@@ -39,7 +45,8 @@ export async function argParser(input, workingDir, callback) {
         console.log(OPERATION_FAILED);
       }
       break;
-    case 'ls':
+    }
+    case 'ls': {
       try {
         await ls(workingDir.current);
         console.log(`You are currently in ${workingDir.current}`);
@@ -47,6 +54,7 @@ export async function argParser(input, workingDir, callback) {
         console.log(OPERATION_FAILED);
       }
       break;
+    }
     case 'csv-to-json': {
       const parsed = csvToJsonArgs(args);
       if (!parsed) {
@@ -65,37 +73,58 @@ export async function argParser(input, workingDir, callback) {
       }
       break;
     }
-    case 'json-to-csv':
+    case 'json-to-csv': {
       break;
-    case 'count':
-        const parsed = countArgs(args)
-        if(!parsed){
-            console.log(INVALID_INPUT)
-            break;   
-        }
-        const { inputPath } = resolveCountPath(workingDir.current, parsed)
-        try {
-            await countSummary(inputPath)
-            console.log(`You are currently in ${workingDir.current}`);
-        } catch (error) {
-            console.log(OPERATION_FAILED)
-        }
+    }
+    case 'count': {
+      const parsed = countArgs(args);
+      if (!parsed) {
+        console.log(INVALID_INPUT);
+        break;
+      }
+      const { inputPath } = resolveCountPath(workingDir.current, parsed);
+      try {
+        await countSummary(inputPath);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log(OPERATION_FAILED);
+      }
       break;
-    case 'hash':
+    }
+    case 'hash': {
+      const parsed = hashArgs(args);
+      if(!parsed){
+        console.log(INVALID_INPUT)
+        break;
+      }
+      const { inputPath } = resolveHashPath(workingDir.current, parsed)
+      try {
+        await createHash(inputPath, parsed)
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch (error) {
+        console.log(OPERATION_FAILED);
+      }
       break;
-    case 'hash-compare':
+    }
+    case 'hash-compare': {
       break;
-    case 'encrypt':
+    }
+    case 'encrypt': {
       break;
-    case 'decrypt':
+    }
+    case 'decrypt': {
       break;
-    case 'log-stats':
+    }
+    case 'log-stats': {
       break;
-    case '.exit':
+    }
+    case '.exit': {
       callback();
       break;
-    default:
+    }
+    default: {
       console.log(INVALID_INPUT);
       break;
+    }
   }
 }
