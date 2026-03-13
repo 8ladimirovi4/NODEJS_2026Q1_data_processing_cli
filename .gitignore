@@ -47,7 +47,8 @@ coverage/
 # Data
 data.csv
 data.json
-
+toDo.md
+file.txt
 # Misc
 *.bak
 *.tmp
