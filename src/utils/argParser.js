@@ -14,6 +14,11 @@ import {
     resolveHashPath,
     createHash,
 } from '../commands/hash.js'
+import {
+    encryptArgs,
+    resolveEncryptPath,
+    encryptFile,
+} from '../commands/encrypt.js'
 
 const INVALID_INPUT = 'Invalid input';
 const OPERATION_FAILED = 'Operation failed';
@@ -110,6 +115,18 @@ export async function argParser(input, workingDir, callback) {
       break;
     }
     case 'encrypt': {
+      const parsed = encryptArgs(args);
+      if (!parsed) {
+        console.log(INVALID_INPUT);
+        break;
+      }
+      const { inputPath, outputPath } = resolveEncryptPath(workingDir.current, parsed);
+      try {
+        await encryptFile(inputPath, outputPath, parsed);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log(OPERATION_FAILED);
+      }
       break;
     }
     case 'decrypt': {
