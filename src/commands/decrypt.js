@@ -69,7 +69,7 @@ export function decryptArgs(args) {
     if (parts[i] === '--output' && parts[i + 1]) {
       result.output = parts[i + 1];
     }
-    if (parts[i] === '--password') {
+    if (parts[i] === '--password' && parts[i + 1] && !parts[i + 1].startsWith('--')) {
       result.password = parts[i + 1];
     }
   }
