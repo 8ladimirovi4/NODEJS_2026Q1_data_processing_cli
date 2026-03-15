@@ -51,6 +51,7 @@ toDo.md
 file.txt
 logs.txt
 stats.json
+scripts
 # Misc
 *.bak
 *.tmp
