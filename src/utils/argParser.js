@@ -4,26 +4,22 @@ import {
   resolveCsvToJsonPaths,
   parseCsvToJson,
 } from '../commands/csvToJson.js';
-import { 
-    countArgs,
-    resolveCountPath,
-    countSummary, 
-} from '../commands/count.js'
 import {
-    hashArgs,
-    resolveHashPath,
-    createHash,
-} from '../commands/hash.js'
+  countArgs,
+  resolveCountPath,
+  countSummary,
+} from '../commands/count.js';
+import { hashArgs, resolveHashPath, createHash } from '../commands/hash.js';
 import {
-    encryptArgs,
-    resolveEncryptPath,
-    encryptFile,
-} from '../commands/encrypt.js'
+  encryptArgs,
+  resolveEncryptPath,
+  encryptFile,
+} from '../commands/encrypt.js';
 import {
-    createlogStats,
-    logStatArgs,
-    resolvelogStatPath,
-} from '../commands/logStats.js'
+  createlogStats,
+  logStatArgs,
+  resolvelogStatPath,
+} from '../commands/logStats.js';
 
 const INVALID_INPUT = 'Invalid input';
 const OPERATION_FAILED = 'Operation failed';
@@ -103,13 +99,13 @@ export async function argParser(input, workingDir, callback) {
     }
     case 'hash': {
       const parsed = hashArgs(args);
-      if(!parsed){
-        console.log(INVALID_INPUT)
+      if (!parsed) {
+        console.log(INVALID_INPUT);
         break;
       }
-      const { inputPath } = resolveHashPath(workingDir.current, parsed)
+      const { inputPath } = resolveHashPath(workingDir.current, parsed);
       try {
-        await createHash(inputPath, parsed)
+        await createHash(inputPath, parsed);
         console.log(`You are currently in ${workingDir.current}`);
       } catch (error) {
         console.log(OPERATION_FAILED);
@@ -125,7 +121,10 @@ export async function argParser(input, workingDir, callback) {
         console.log(INVALID_INPUT);
         break;
       }
-      const { inputPath, outputPath } = resolveEncryptPath(workingDir.current, parsed);
+      const { inputPath, outputPath } = resolveEncryptPath(
+        workingDir.current,
+        parsed,
+      );
       try {
         await encryptFile(inputPath, outputPath, parsed);
         console.log(`You are currently in ${workingDir.current}`);
@@ -138,12 +137,15 @@ export async function argParser(input, workingDir, callback) {
       break;
     }
     case 'log-stats': {
-        const parsed = logStatArgs(args);
-        if (!parsed) {
-          console.log(INVALID_INPUT);
-          break;
-        }
-        const { inputPath, outputPath } = resolvelogStatPath(workingDir.current, parsed);
+      const parsed = logStatArgs(args);
+      if (!parsed) {
+        console.log(INVALID_INPUT);
+        break;
+      }
+      const { inputPath, outputPath } = resolvelogStatPath(
+        workingDir.current,
+        parsed,
+      );
       try {
         await createlogStats(inputPath, outputPath);
         console.log(`You are currently in ${workingDir.current}`);
