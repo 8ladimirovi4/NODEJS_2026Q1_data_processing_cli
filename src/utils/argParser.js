@@ -26,6 +26,11 @@ import {
   encryptFile,
 } from '../commands/encrypt.js';
 import {
+  decryptArgs,
+  resolveDecryptPath,
+  decryptFile,
+} from '../commands/decrypt.js';
+import {
   createlogStats,
   logStatArgs,
   resolvelogStatPath,
@@ -174,6 +179,21 @@ export async function argParser(input, workingDir, callback) {
       break;
     }
     case 'decrypt': {
+      const parsed = decryptArgs(args);
+      if (!parsed) {
+        console.log(INVALID_INPUT);
+        break;
+      }
+      const { inputPath, outputPath } = resolveDecryptPath(
+        workingDir.current,
+        parsed,
+      );
+      try {
+        await decryptFile(inputPath, outputPath, parsed);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log(OPERATION_FAILED);
+      }
       break;
     }
     case 'log-stats': {
