@@ -19,6 +19,11 @@ import {
     resolveEncryptPath,
     encryptFile,
 } from '../commands/encrypt.js'
+import {
+    createlogStats,
+    logStatArgs,
+    resolvelogStatPath,
+} from '../commands/logStats.js'
 
 const INVALID_INPUT = 'Invalid input';
 const OPERATION_FAILED = 'Operation failed';
@@ -133,6 +138,18 @@ export async function argParser(input, workingDir, callback) {
       break;
     }
     case 'log-stats': {
+        const parsed = logStatArgs(args);
+        if (!parsed) {
+          console.log(INVALID_INPUT);
+          break;
+        }
+        const { inputPath, outputPath } = resolvelogStatPath(workingDir.current, parsed);
+      try {
+        await createlogStats(inputPath, outputPath);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log(OPERATION_FAILED);
+      }
       break;
     }
     case '.exit': {
