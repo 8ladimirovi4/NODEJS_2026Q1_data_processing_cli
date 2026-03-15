@@ -22,11 +22,16 @@ export async function createlogStats(targetFile, distFile) {
   const readStream = createReadStream(targetFile, { encoding: 'utf8' });
 
   const transformStream = new Transform({
-    // Round-Robin approach in this code: distribute chunks to N workers in rotation (0→1→...→N-1→0).
-    // Assignment: "File is split into chunks equal to the number of CPU cores (line boundaries preserved)".
-    // We use many batches (BATCH_SIZE lines each) distributed across N workers; line boundaries preserved.
-    // Advantage: single pass through file vs 2 passes for exact N-chunks (byte-boundary) approach.
-    // Provides optimal load balance between chunks and workers.
+    // I intentionally use a Round-Robin approach here: chunks are distributed to N workers
+    // in rotation (0→1→...→N-1→0).
+    // The assignment states: "File is split into chunks equal to the number of CPU cores
+    // (line boundaries preserved)". Instead of strictly creating N chunks, I distribute
+    // multiple batches (BATCH_SIZE lines each) across N workers while still preserving
+    // line boundaries.
+    // This approach avoids a second pass over the file that would be required to compute
+    // exact N chunks aligned to line boundaries, resulting in a single-pass streaming
+    // solution with better load balancing between workers.
+
     transform(chunk, encoding, callback) {
       this.workerIndex = this.workerIndex ?? 0;
       this.lineBuffer = this.lineBuffer || [];
