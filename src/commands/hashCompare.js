@@ -41,7 +41,11 @@ export async function hashCompare(inputPath, hashPath, args) {
   await pipeline(readStream, transformStream, writable);
 
   const expectedHashContent = await fs.readFile(hashPath, { encoding: 'utf8' });
-  const expectedHash = expectedHashContent.trim().toLowerCase();
+  const content = expectedHashContent.trim();
+  const expectedHash = (content.includes(':')
+    ? content.split(':').slice(1).join(':').trim()
+    : content
+  ).toLowerCase();
   const computed = computedDigest.toLowerCase();
 
   if (expectedHash === computed) {
