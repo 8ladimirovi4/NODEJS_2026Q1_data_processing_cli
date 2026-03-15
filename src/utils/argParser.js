@@ -1,4 +1,4 @@
-import { up, cd, ls } from './navigation.js';
+import { up, cd, ls } from '../navigation.js';
 import {
   csvToJsonArgs,
   resolveCsvToJsonPaths,
