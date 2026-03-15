@@ -16,6 +16,11 @@ import {
 } from '../commands/count.js';
 import { hashArgs, resolveHashPath, createHash } from '../commands/hash.js';
 import {
+  hashCompareArgs,
+  resolveHashComparePaths,
+  hashCompare,
+} from '../commands/hashCompare.js';
+import {
   encryptArgs,
   resolveEncryptPath,
   encryptFile,
@@ -133,6 +138,21 @@ export async function argParser(input, workingDir, callback) {
       break;
     }
     case 'hash-compare': {
+      const parsed = hashCompareArgs(args);
+      if (!parsed) {
+        console.log(INVALID_INPUT);
+        break;
+      }
+      const { inputPath, hashPath } = resolveHashComparePaths(
+        workingDir.current,
+        parsed,
+      );
+      try {
+        await hashCompare(inputPath, hashPath, parsed);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log(OPERATION_FAILED);
+      }
       break;
     }
     case 'encrypt': {
