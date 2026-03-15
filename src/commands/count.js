@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
 import { pathResolver } from '../utils/pathResolver.js';
-import path from 'node:path';
 import { createReadStream } from 'node:fs';
 
 export async function countSummary(filePath) {
@@ -64,9 +63,6 @@ export function countArgs(args) {
   }
 
   if (!result.input) return null;
-
-  const inputExt = path.extname(result.input).toLowerCase();
-  if (inputExt !== '.txt') return null;
 
   return result;
 }
