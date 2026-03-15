@@ -52,6 +52,7 @@ file.txt
 logs.txt
 stats.json
 scripts
+explanation.md
 # Misc
 *.bak
 *.tmp
