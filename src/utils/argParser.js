@@ -5,6 +5,11 @@ import {
   parseCsvToJson,
 } from '../commands/csvToJson.js';
 import {
+  jsonToCsvArgs,
+  resolveJsonToCsvPaths,
+  parseJsonToCsv,
+} from '../commands/jsonToCsv.js';
+import {
   countArgs,
   resolveCountPath,
   countSummary,
@@ -80,6 +85,21 @@ export async function argParser(input, workingDir, callback) {
       break;
     }
     case 'json-to-csv': {
+      const parsed = jsonToCsvArgs(args);
+      if (!parsed) {
+        console.log(INVALID_INPUT);
+        break;
+      }
+      const { inputPath, outputPath } = resolveJsonToCsvPaths(
+        parsed,
+        workingDir.current,
+      );
+      try {
+        await parseJsonToCsv(inputPath, outputPath);
+        console.log(`You are currently in ${workingDir.current}`);
+      } catch {
+        console.log(OPERATION_FAILED);
+      }
       break;
     }
     case 'count': {
